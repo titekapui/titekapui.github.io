@@ -1,0 +1,4 @@
+latitude,longitude,frp,confidence,acq_date,acq_time,daynight,satelit,jumlah_deteksi,kabupaten,provinsi
+4.66486,95.63899,3.0,nominal,2026-12-04,0705,D,noaa20,2,Aceh Jaya,Aceh
+3.29487,97.94703,2.39,nominal,2026-12-05,0646,D,noaa20,1,Aceh Tenggara,Aceh
+5.22364,97.07206,0.94,nominal,2026-12-04,1847,N,noaa20+noaa21,3,Lhokseumawe,Aceh
