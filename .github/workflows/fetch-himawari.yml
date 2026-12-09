@@ -29,7 +29,32 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Periksa status layanan JAXA P-Tree
+        id: ptree-status
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          status_page="$(mktemp)"
+          trap 'rm -f "$status_page"' EXIT
+
+          curl --fail --location --silent --show-error \
+            --connect-timeout 10 --max-time 30 \
+            https://earth.jaxa.jp/service-status/en.html \
+            -o "$status_page"
+
+          if grep -Eiq \
+            'currently unavailable|service suspension|ftp\.ptree\.jaxa\.jp' \
+            "$status_page"; then
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "JAXA P-Tree sedang ditangguhkan; data Himawari lama dipertahankan."
+          else
+            echo "available=true" >> "$GITHUB_OUTPUT"
+            echo "JAXA P-Tree tidak tercantum sedang ditangguhkan."
+          fi
+
       - name: Unduh dan gabungkan data
+        if: steps.ptree-status.outputs.available == 'true'
         env:
           FTP_USER: ${{ secrets.FTP_USER }}
           FTP_PASS: ${{ secrets.FTP_PASS }}
@@ -47,6 +72,12 @@ jobs:
           ls -lh \
             himawari/hotspots.geojson \
             himawari/hotspots-ringan.json
+
+      - name: Lewati pengambilan saat JAXA ditangguhkan
+        if: steps.ptree-status.outputs.available == 'false'
+        run: |
+          echo "Pengambilan Himawari dilewati karena layanan JAXA P-Tree sedang ditangguhkan."
+          echo "Berkas Himawari yang ada tetap digunakan sampai layanan pulih."
 
       - name: Simpan data Himawari ke branch utama
         shell: bash

@@ -2,7 +2,12 @@
 
 Skrip Python mengambil produk **Wild Fire (L2WLF)** dari FTP JAXA P-Tree, menggabungkannya menjadi
 `himawari/hotspots.geojson`, dan peta `himawari/index.html` memuatnya. GitHub Actions menjalankannya
-tiap 30 menit.
+tiap 10 menit.
+
+Workflow memeriksa halaman status JAXA sebelum terhubung ke FTP. Jika layanan P-Tree sedang
+ditangguhkan, workflow selesai tanpa gagal dan mempertahankan data terakhir yang tersedia. Jika
+status JAXA normal, kegagalan koneksi, kredensial, atau parsing tetap membuat workflow gagal agar
+masalah tersebut terlihat.
 
 Semua file ada di satu subfolder agar tidak bentrok dengan isi repo lain:
 
@@ -28,7 +33,7 @@ himawari/README.md                     file ini
 
 ## Hal yang perlu diperhatikan di repo yang sudah berisi
 
-- **Riwayat commit.** Bot membuat satu commit tiap kali ada data baru (sampai tiap 30 menit).
+- **Riwayat commit.** Bot membuat satu commit tiap kali ada data baru (sampai tiap 10 menit).
   Kalau riwayat repo ingin tetap bersih, ubah jadwal di `cron` menjadi lebih jarang
   (misalnya `0 * * * *` untuk tiap jam).
 - **Push bersamaan.** Jika Anda ikut mendorong commit ke cabang yang sama, workflow melakukan
@@ -72,7 +77,7 @@ Di GitHub, `FTP_BASE`, `HOURS`, dan `BBOX` bisa diubah lewat tab **Variables** t
 
 ## Yang perlu dicek setelah akun aktif
 
-Skrip ditulis dari dokumentasi produk dan **belum diuji dengan server asli** (butuh akun).
+Skrip ditulis dari dokumentasi produk dan memerlukan akun P-Tree yang aktif.
 
 - **Jalur folder.** `FTP_BASE` adalah perkiraan. Jika folder tidak ditemukan atau tidak ada file,
   skrip mencetak pesan dan isi folder dasar di log. Sesuaikan `FTP_BASE`.
