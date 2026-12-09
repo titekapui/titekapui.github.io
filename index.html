@@ -119,6 +119,7 @@ select,.icon-btn{height:32px;border:1px solid var(--line);border-radius:8px;back
   </div>
 
   <button class="icon-btn" id="btn-smoke" title="Citra Asap (VIIRS True Color)"><i class="fas fa-smog"></i></button>
+  <button class="icon-btn" id="btn-himawari-img" title="Citra Himawari-9 NOAA"><i class="fas fa-satellite"></i></button>
 
   <select id="hw-sel" autocomplete="off">
     <option value="1">1</option>
@@ -141,7 +142,7 @@ select,.icon-btn{height:32px;border:1px solid var(--line);border-radius:8px;back
     <option value="noaa21">NOAA-21</option>
     <option value="terra_aqua">Terra &amp; Aqua</option>
     <option value="himawari">Himawari-9</option>
-    <option value="all_hw" selected>Semua + Himawari-9</option>
+    <option value="all_hw">Semua + Himawari-9</option>
   </select>
 
   <button class="icon-btn" id="btn-refresh" title="Refresh"><i class="fas fa-sync" id="refresh-icon"></i></button>
@@ -194,7 +195,7 @@ const Q = new URLSearchParams(location.search);   // parameter tautan: ?maps=lat
 const tr = {
   ace:{
     title:"MONITOR TITEK APUI",
-    tipMap:"Peuta", tipSat:"Sateulit", tipDark:"Seupot", tipSmoke:"Citra Asap VIIRS/MODIS True Color",
+    tipMap:"Peuta", tipSat:"Sateulit", tipDark:"Seupot", tipSmoke:"Citra Asap VIIRS/MODIS True Color", tipHimImage:"Citra Himawari-9 NOAA/JMA",
     tipRegion:"Lokasi", tipSatSel:"Sateulit", allSat:"Bandum Sateulit",
     tipRefresh:"Seubaro", tipTheme:"Tema", tipInfo:"Info", tipLocate:"Lokasi Lon", tipShare:"Bagikan", shareCopied:"Tautan disalin", tipDl:"Unduh", noData:"Hana data nyang jeut ta unduh",
     geoOpt:"Sertakan nan teumpat (leubèh lama)", geoSea:"(di laot / hana alamat)", geoCancel:"Klik untuk batal",
@@ -204,11 +205,11 @@ const tr = {
     err:"Data gadôh troh, cuba lom.", errLoc:"Gagal akses lokasi", errSmoke:"Citra satelit belum tersedia untuk tanggal ini",
     delPin:"Peuhah pin", zoomHere:"Zoom u teumpat nyoe", adm:"Wilayah",
     about:"Teuntang web nyoe",
-    aboutText:"Sistem pantau titek apui nyoe datajih dari sateulit NASA FIRMS (VIIRS & MODIS) untuk deteksi tutong uteun ngon lahan, awai phon lon peugot khusuh untuk aceh jinoe data ka leungkap near real-time ban sigom donya"
+    aboutText:"Sistem pantau titek apui nyoe memakai data hotspot NASA FIRMS (VIIRS & MODIS) dan citra Himawari-9 dari NOAA/JMA sebagai latar. Data hotspot digunakan untuk deteksi dini, sedangkan citra satelit membantu melihat kondisi awan dan permukaan."
   },
   id:{
     title:"MONITORING TITIK API",
-    tipMap:"Peta", tipSat:"Satelit", tipDark:"Gelap", tipSmoke:"Citra Asap VIIRS/MODIS True Color",
+    tipMap:"Peta", tipSat:"Satelit", tipDark:"Gelap", tipSmoke:"Citra Asap VIIRS/MODIS True Color", tipHimImage:"Citra Himawari-9 NOAA/JMA",
     tipRegion:"Lokasi", tipSatSel:"Satelit", allSat:"Semua Satelit",
     tipRefresh:"Refresh", tipTheme:"Tema", tipInfo:"Info", tipLocate:"Lokasi saya", tipShare:"Bagikan tautan", shareCopied:"Tautan disalin", tipDl:"Unduh data", noData:"Tidak ada data untuk diunduh",
     geoOpt:"Sertakan nama tempat (lebih lama)", geoSea:"(di laut / tanpa alamat)", geoCancel:"Klik untuk batal",
@@ -218,11 +219,11 @@ const tr = {
     err:"Gagal memuat data, coba lagi.", errLoc:"Gagal akses lokasi", errSmoke:"Citra satelit belum tersedia untuk tanggal ini",
     delPin:"Hapus pin", zoomHere:"Zoom ke posisi ini", adm:"Wilayah",
     about:"Tentang Sistem",
-    aboutText:"Sistem pemantauan titik api berbasis data satelit NASA FIRMS (VIIRS & MODIS) untuk deteksi dini kebakaran hutan dan lahan di Aceh. Data diperbarui berkala oleh NASA dan disajikan dalam peta interaktif yang mudah dibaca. Titik panas adalah deteksi panas oleh satelit, bukan kebakaran yang sudah terkonfirmasi (bisa juga flare migas atau industri). Data tertunda beberapa jam dan area berawan tidak terpantau."
+    aboutText:"Sistem pemantauan titik api memakai data hotspot satelit NASA FIRMS (VIIRS & MODIS) dan citra Himawari-9 dari NOAA/JMA. Hotspot digunakan untuk deteksi dini kebakaran hutan dan lahan, sedangkan citra Himawari membantu melihat kondisi awan dan permukaan. Titik panas adalah deteksi panas oleh satelit, bukan kebakaran yang sudah terkonfirmasi (bisa juga flare migas atau industri)."
   },
   en:{
     title:"HOTSPOT MONITORING",
-    tipMap:"Map", tipSat:"Satellite", tipDark:"Dark", tipSmoke:"Smoke imagery VIIRS/MODIS True Color",
+    tipMap:"Map", tipSat:"Satellite", tipDark:"Dark", tipSmoke:"Smoke imagery VIIRS/MODIS True Color", tipHimImage:"NOAA/JMA Himawari-9 imagery",
     tipRegion:"Location", tipSatSel:"Satellite", allSat:"All Satellites",
     tipRefresh:"Refresh", tipTheme:"Theme", tipInfo:"Info", tipLocate:"My location", tipShare:"Share link", shareCopied:"Link copied", tipDl:"Download data", noData:"No data to download",
     geoOpt:"Include place names (slower)", geoSea:"(at sea / no address)", geoCancel:"Click to cancel",
@@ -232,7 +233,7 @@ const tr = {
     err:"Failed to load data, please retry.", errLoc:"Failed to access location", errSmoke:"Satellite imagery is not yet available for this date",
     delPin:"Remove pin", zoomHere:"Zoom to this position", adm:"Region",
     about:"About",
-    aboutText:"A hotspot monitoring system using NASA FIRMS satellite data (VIIRS & MODIS) for early detection of forest and land fires in Aceh. Data is refreshed periodically by NASA and shown on an easy-to-read interactive map. A hotspot is a satellite heat detection, not a confirmed fire (it may also be an oil & gas flare or industry). Data lags by a few hours and cloudy areas are not observed."
+    aboutText:"A hotspot monitoring system using NASA FIRMS active-fire data (VIIRS & MODIS) with NOAA/JMA Himawari-9 imagery as a background layer. FIRMS hotspots support early detection of forest and land fires, while Himawari imagery helps show clouds and surface conditions. A hotspot is a satellite heat detection, not a confirmed fire (it may also be an oil and gas flare or industry)."
   }
 };
 const credit = {
@@ -266,6 +267,9 @@ L.control.zoom({position:'topright'}).addTo(map);
 map.createPane('labelPane');
 map.getPane('labelPane').style.zIndex = 350;   // di atas citra asap (300), di bawah titik api (400)
 map.getPane('labelPane').style.pointerEvents = 'none';
+map.createPane('himawariImagePane');
+map.getPane('himawariImagePane').style.zIndex = 280;   // di bawah citra asap dan semua hotspot
+map.getPane('himawariImagePane').style.pointerEvents = 'none';
 
 let currentBase = 'street';
 function setBase(name){
@@ -310,6 +314,7 @@ function renderLegend(){
   let h = `<b>${t.legend}</b>`;
   h += `<br><span class="dot" style="background:${FIRE_COLOR}"></span>${t.hot}`;
   if (map.hasLayer(hwLayer)) h += `<br><span style="color:var(--muted)">Himawari-9: ${hwShown} ${t.hwCount}</span>`;
+  if (map.hasLayer(himawariImageLayer)) h += `<br><span style="color:var(--muted)">Himawari-9 image: NOAA/JMA</span>`;
   $('legend').innerHTML = h;
 }
 
@@ -373,6 +378,27 @@ function setSmoke(on){
   syncUrl();
 }
 $('btn-smoke').onclick = () => setSmoke(!map.hasLayer(smokeLayer));
+
+// ---------- CITRA HIMAWARI-9 NOAA/JMA ----------
+// NOAA menerbitkan GIF Full Disk operasional; citra mentah AWS tidak dapat ditampilkan
+// langsung oleh browser. Batas ini mencakup cakupan disk Himawari-9 dan bersifat aproksimasi.
+const HIMAWARI_IMAGE_URL = 'https://www.ospo.noaa.gov/dimg/jma/fd/rb/10.gif';
+const himawariImageLayer = L.imageOverlay(
+  HIMAWARI_IMAGE_URL,
+  [[-81, 59], [81, 222]],
+  {opacity:0.48, pane:'himawariImagePane', interactive:false, attribution:'NOAA / JMA Himawari-9'}
+);
+function setHimawariImage(on){
+  if (on === map.hasLayer(himawariImageLayer)) return;
+  if (on) {
+    himawariImageLayer.setUrl(HIMAWARI_IMAGE_URL + '?t=' + Math.floor(Date.now() / 300000));
+    himawariImageLayer.addTo(map);
+  } else map.removeLayer(himawariImageLayer);
+  $('btn-himawari-img').classList.toggle('active', on);
+  renderLegend();
+}
+himawariImageLayer.on('error', () => showError('Citra Himawari-9 NOAA belum tersedia.'));
+$('btn-himawari-img').onclick = () => setHimawariImage(!map.hasLayer(himawariImageLayer));
 
 let smokeWarned = false;
 snppLayer.on('tileerror', () => {
@@ -539,6 +565,8 @@ function applyTips(){
   tip('#btn-list', 'tipList');
   $('btn-smoke').title = t.tipSmoke + ' (' + smokeDate + ')';
   $('btn-smoke').setAttribute('aria-label', t.tipSmoke);
+  $('btn-himawari-img').title = t.tipHimImage;
+  $('btn-himawari-img').setAttribute('aria-label', t.tipHimImage);
   document.querySelector('#sat-sel option[value="himawari"]').textContent = 'Himawari-9';
   document.querySelector('#sat-sel option[value="all_hw"]').textContent = t.satAllHw;
   $('hw-sel').title = t.tipHours;
