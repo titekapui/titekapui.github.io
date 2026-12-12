@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Titek Apui Monitor | Ali Akbar</title>
+<title>Titek Apui Monitor</title>
 <meta name="description" content="Pantau titik api (hotspot) near real-time dari satelit NASA FIRMS untuk Aceh dan Indonesia.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Titek Apui Monitor">
@@ -188,7 +188,34 @@ select,.icon-btn{height:32px;border:1px solid var(--line);border-radius:8px;back
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
 <script>
 // Data titik api dibangun GitHub Actions (firms.yml) dan disimpan di branch "data"
-const DATA_BASE = "https://raw.githubusercontent.com/titekapui/titekapui.github.io/data/firms/";
+const DATA_REF_URL = "https://api.github.com/repos/titekapui/titekapui.github.io/git/ref/heads/data";
+const DATA_RAW_BRANCH = "https://raw.githubusercontent.com/titekapui/titekapui.github.io/data/";
+const DATA_RAW_IMMUTABLE = "https://raw.githubusercontent.com/titekapui/titekapui.github.io/";
+let dataSnapshotPromise = null;
+async function getDataSnapshot(){
+  if (dataSnapshotPromise) return dataSnapshotPromise;
+  dataSnapshotPromise = (async () => {
+    const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 10000);
+    try {
+      const res = await fetch(`${DATA_REF_URL}?t=${Date.now()}`, {
+        cache:'no-store', headers:{Accept:'application/vnd.github+json'}, signal:ctl.signal
+      });
+      if (!res.ok) throw new Error('GitHub ref HTTP ' + res.status);
+      const ref = await res.json(), sha = ref && ref.object && ref.object.sha;
+      if (!/^[0-9a-f]{40}$/i.test(sha || '')) throw new Error('SHA branch data tidak valid');
+      return {base:`${DATA_RAW_IMMUTABLE}${sha}/`, immutable:true};
+    } catch(e) {
+      console.warn('Tidak dapat memastikan snapshot branch data; memakai URL branch dengan cache-busting.', e);
+      return {base:DATA_RAW_BRANCH, immutable:false};
+    } finally { clearTimeout(to); }
+  })();
+  try { return await dataSnapshotPromise; }
+  finally { dataSnapshotPromise = null; }
+}
+function dataFileUrl(snapshot, path){
+  const url = snapshot.base + path;
+  return snapshot.immutable ? url : `${url}?fresh=${Date.now()}`;
+}
 const $ = id => document.getElementById(id);
 const Q = new URLSearchParams(location.search);   // parameter tautan: ?maps=lat,lon,zoom&layer=...
 
@@ -407,10 +434,10 @@ snppLayer.on('tileerror', () => {
 
 // ---------- HIMAWARI-9 (AWS thermal anomaly; diperbarui lewat GitHub Actions) ----------
 // File berasal dari firms_himawari_aws.py: {base, data:[[lon,lat,frp,n,[jam sejak base]],...]}.
-// Ubah HIMAWARI_URL bila file ringan disimpan di repo/alamat lain.
-const HIMAWARI_URL = "https://raw.githubusercontent.com/titekapui/titekapui.github.io/data/himawari/hotspots-ringan.json";   // cadangan: tanpa nama wilayah
+// Kedua berkas memakai snapshot commit yang sama dengan data NASA.
+const HIMAWARI_PATH = "himawari/hotspots-ringan.json";   // cadangan: tanpa nama wilayah
 // Versi dengan nama wilayah detail (desa, kecamatan, kabupaten, provinsi), dibuat GitHub Actions di branch "data"
-const HIMAWARI_WILAYAH_URL = "https://raw.githubusercontent.com/titekapui/titekapui.github.io/data/himawari/hotspots-wilayah.json";
+const HIMAWARI_WILAYAH_PATH = "himawari/hotspots-wilayah.json";
 Object.assign(tr.ace, {satAllHw:"Bandum + Himawari-9", tipHw:"Titek apui Himawari-9 (saban 10 menit)", hrUnit:"jeum", hwTitle:"HIMAWARI-9 (AWS THERMAL)", hwLast:"Deuteksi pungoe", hwHours:"Jeum teudeteksi", hwNote:"Reusolusi ±2 km. Nyoe indikator panas provisional, kon FRP-PIXEL.", hwErr:"Data Himawari belum na", hwCount:"titek", hwSize:"Anomali panas", sizeS:"Ubit", sizeM:"Sedang", sizeL:"Rayek", hot:"Titek apui", tipHours:"Rentang wektu", tipList:"Dapeuta titek (paleng barô)", hwDesa:"Gampong", hwKec:"Kecamatan", hwKab:"Kabupaten/Kota", hwProv:"Provinsi"});
 Object.assign(tr.id,  {satAllHw:"Semua + Himawari-9", tipHw:"Indikator panas Himawari-9 (tiap 10 menit)", hrUnit:"jam", hwTitle:"HIMAWARI-9 (AWS THERMAL)", hwLast:"Deteksi terakhir", hwHours:"Jam terdeteksi", hwNote:"Resolusi ±2 km. Ini indikator panas provisional dari citra AWS, bukan FRP-PIXEL.", hwErr:"Data Himawari belum tersedia", hwCount:"titik", hwSize:"Anomali panas", sizeS:"Kecil", sizeM:"Sedang", sizeL:"Besar", hot:"Titik api", tipHours:"Rentang waktu", tipList:"Daftar titik api (terbaru)", hwDesa:"Desa/Kelurahan", hwKec:"Kecamatan", hwKab:"Kabupaten/Kota", hwProv:"Provinsi"});
 Object.assign(tr.en,  {satAllHw:"All + Himawari-9", tipHw:"Himawari-9 thermal indicator (every 10 min)", hrUnit:"h", hwTitle:"HIMAWARI-9 (AWS THERMAL)", hwLast:"Last detection", hwHours:"Hours detected", hwNote:"~2 km provisional thermal indicator from AWS imagery, not FRP-PIXEL.", hwErr:"Himawari data not available yet", hwCount:"points", hwSize:"Thermal anomaly", sizeS:"Small", sizeM:"Medium", sizeL:"Large", hot:"Hotspot", tipHours:"Time range", tipList:"Hotspot list (newest first)", hwDesa:"Village", hwKec:"District", hwKab:"Regency/City", hwProv:"Province"});
@@ -425,10 +452,10 @@ async function loadHimawari(){
   if (hwBusy) return;
   hwBusy = true; loadStart('upd');
   try {
-    const stamp = '?t=' + Math.floor(Date.now() / 300000);
+    const snapshot = await getDataSnapshot();
     let r = null;
-    try { r = await fetch(HIMAWARI_WILAYAH_URL + stamp); if (!r.ok) r = null; } catch(e) { r = null; }
-    if (!r) r = await fetch(HIMAWARI_URL + stamp);   // cadangan: tanpa nama wilayah
+    try { r = await fetch(dataFileUrl(snapshot, HIMAWARI_WILAYAH_PATH), {cache:'no-store'}); if (!r.ok) r = null; } catch(e) { r = null; }
+    if (!r) r = await fetch(dataFileUrl(snapshot, HIMAWARI_PATH), {cache:'no-store'});   // cadangan: tanpa nama wilayah
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const j = await r.json(), base = Date.parse(j.base);
     if (!Number.isFinite(base) || !Array.isArray(j.data)) throw new Error('format');
@@ -998,7 +1025,7 @@ const store = {};   // wilayah -> Promise<{rows} | {error}>
 let renderToken = 0;
 
 // ---- Cache IndexedDB: data terakhir disimpan di perangkat, jadi kunjungan berikutnya langsung tampil ----
-const CACHE_MAX_AGE = 3 * 24 * 3600 * 1000;   // cache lebih tua dari 3 hari tidak dipakai (data segar tetap diambil di latar belakang)
+const CACHE_MAX_AGE = 5 * 60 * 1000;   // cache hanya untuk tampilan awal singkat; data terbaru tetap diminta setiap kunjungan
 const IDB = new Promise(res => {
   try {
     const q = indexedDB.open('titekapui', 2);
@@ -1037,7 +1064,10 @@ function fetchRegion(r){
     const get = async () => {
       const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 60000);
       try {
-        const res = await fetch(`${DATA_BASE}${r}.csv?t=${Math.floor(Date.now() / 300000)}`, {signal: ctl.signal});
+        const snapshot = await getDataSnapshot();
+        const res = await fetch(dataFileUrl(snapshot, `firms/${r}.csv`), {
+          signal:ctl.signal, cache:'no-store'
+        });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return await res.text();
       } finally { clearTimeout(to); }
