@@ -31,7 +31,7 @@ jobs:
 
       - name: Siapkan pemroses Himawari AWS
         shell: bash
-        run: python -m pip install --disable-pip-version-check --no-input satpy
+        run: python -m pip install --disable-pip-version-check --no-input satpy global-land-mask
 
       - name: Ambil data lama dari branch data
         shell: bash

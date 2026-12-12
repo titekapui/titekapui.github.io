@@ -22,6 +22,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import numpy as np
+from global_land_mask import globe
 from satpy import Scene
 
 BBOX = (95.0, -11.0, 141.0, 6.5)
@@ -96,6 +97,9 @@ def detect(slot, paths, threshold):
     area = scene["B07"].attrs["area"]
     lons, lats = area.get_lonlats()
     yy, xx = np.where(mask)
+    if len(yy):
+        land = globe.is_land(lats[yy, xx], lons[yy, xx])
+        yy, xx = yy[land], xx[land]
     rows = []
     for y, x in zip(yy[::4], xx[::4]):
         # Avoid publishing adjacent pixels as hundreds of duplicate points.
