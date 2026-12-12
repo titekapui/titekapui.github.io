@@ -29,9 +29,9 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Siapkan parser HMWR
+      - name: Siapkan pemroses Himawari AWS
         shell: bash
-        run: python -m pip install --disable-pip-version-check --no-input h5py
+        run: python -m pip install --disable-pip-version-check --no-input satpy
 
       - name: Ambil data lama dari branch data
         shell: bash
@@ -56,32 +56,32 @@ jobs:
 
           python scripts/firms.py out
 
-          # FRP-PIXEL HMWR adalah sumber geostasioner terpisah. Jika feed
-          # sedang tidak tersedia, data Himawari lama tetap dipertahankan.
+          # AWS HSD mentah diproses sebagai anomali thermal provisional.
+          # Jika slot lengkap belum tersedia, data Himawari lama dipertahankan.
           mkdir -p /tmp/hmw9 out/firms out/himawari
-          HMWR_OK=0
-          if python scripts/firms_hmw9.py \
+          AWS_HW_OK=0
+          if python scripts/firms_himawari_aws.py \
             --output-csv /tmp/hmw9/himawari9.csv \
             --output-json /tmp/hmw9/hotspots-ringan.json; then
-            HMWR_OK=1
+            AWS_HW_OK=1
             cp /tmp/hmw9/himawari9.csv out/firms/himawari9.csv
             cp /tmp/hmw9/hotspots-ringan.json out/himawari/hotspots-ringan.json
             cp /tmp/hmw9/hotspots-wilayah.json out/himawari/hotspots-wilayah.json
           else
-            echo "Peringatan: feed FRP-PIXEL HMWR tidak tersedia; data lama dipertahankan."
+            echo "Peringatan: slot AWS Himawari lengkap tidak tersedia; data lama dipertahankan."
           fi
 
           python scripts/himawari_csv.py \
             himawari/hotspots.geojson \
             out/himawari/hotspots.csv
 
-          if [ "$HMWR_OK" -eq 0 ]; then
+          if [ "$AWS_HW_OK" -eq 0 ]; then
             python scripts/himawari_wilayah.py \
               himawari/hotspots-ringan.json \
               out/himawari/hotspots-wilayah.json \
               out/himawari/places.json
           else
-            echo "HMWR berhasil; keluaran wilayah lama tidak menimpa data baru."
+            echo "AWS Himawari berhasil; keluaran wilayah lama tidak menimpa data baru."
           fi
 
           test -s out/firms/aceh.csv
