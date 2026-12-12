@@ -640,14 +640,28 @@ document.querySelectorAll('#map-seg button').forEach(b => b.onclick = () => setB
 $('region-sel').onchange = () => { fetchData(true); syncUrl(); };
 $('sat-sel').onchange = () => { syncHw(); fetchData(false); syncUrl(); };
 $('btn-refresh').onclick = () => { lastDataAt = Date.now(); fetchData(false, true); if (map.hasLayer(hwLayer)) loadHimawari(); };
-// Tab/aplikasi yang lama di latar belakang tidak memperbarui data. Saat dibuka lagi: bila data lebih tua dari 5 menit, ambil yang baru.
+// Setiap kali tab kembali terlihat, ambil data terbaru; cache lokal tidak dipakai untuk menggambar peta.
+let pageWasHidden = false, lastResumeRefreshAt = 0;
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) return;
-  if (Date.now() - lastDataAt < 5 * 60 * 1000) { if (hwData && map.hasLayer(hwLayer)) renderHimawari(); return; }
-  lastDataAt = Date.now();
+  if (document.hidden) { pageWasHidden = true; return; }
+  if (!pageWasHidden) return;
+  pageWasHidden = false;
+  refreshPageData();
+});
+// Browser dapat memulihkan halaman lama dari back/forward cache tanpa menjalankan ulang script awal.
+window.addEventListener('pageshow', e => { if (e.persisted) refreshPageData(true); });
+function refreshPageData(force = false){
+  const now = Date.now();
+  if (!force && now - lastResumeRefreshAt < 1000) return;   // cegah event pageshow + visibilitychange menggandakan fetch
+  lastResumeRefreshAt = now;
+  lastDataAt = now;
+  hwData = null; hwLayer.clearLayers(); hwShown = 0;
+  fireLayer.clearLayers(); acehLayer.clearLayers(); nasaShown = 0;
+  $('count-val').innerText = '0';
+  renderLegend();
   fetchData(false, true);
   if (map.hasLayer(hwLayer)) loadHimawari();
-});
+}
 $('btn-theme').onclick = toggleTheme;
 $('btn-list').onclick = () => {   // buka halaman daftar dengan pilihan yang sama
   location.href = 'daftar.html?region=' + $('region-sel').value + '&jam=' + $('hw-sel').value + '&lang=' + lang + (document.body.classList.contains('night') ? '&theme=night' : '');
@@ -1023,33 +1037,6 @@ const SAT_NAME = {suomi_npp:'Suomi NPP', noaa20:'NOAA-20', noaa21:'NOAA-21', ter
 const SAT_MATCH = {suomi_npp:['N'], noaa20:['1','J1','N20'], noaa21:['2','J2','N21'], terra_aqua:['T','A']};
 const store = {};   // wilayah -> Promise<{rows} | {error}>
 let renderToken = 0;
-
-// ---- Cache IndexedDB: data terakhir disimpan di perangkat, jadi kunjungan berikutnya langsung tampil ----
-const CACHE_MAX_AGE = 5 * 60 * 1000;   // cache hanya untuk tampilan awal singkat; data terbaru tetap diminta setiap kunjungan
-const IDB = new Promise(res => {
-  try {
-    const q = indexedDB.open('titekapui', 2);
-    q.onupgradeneeded = () => {
-      ['raw', 'geo'].forEach(n => { if (!q.result.objectStoreNames.contains(n)) q.result.createObjectStore(n); });
-    };
-    q.onsuccess = () => res(q.result);
-    q.onerror = () => res(null);
-  } catch(e) { res(null); }
-});
-async function cacheGet(k){
-  const db = await IDB; if (!db) return null;
-  return new Promise(res => {
-    try {
-      const r = db.transaction('raw').objectStore('raw').get('v3:' + k);
-      r.onsuccess = () => { const v = r.result; res(v && Date.now() - v.t < CACHE_MAX_AGE ? v.raw : null); };
-      r.onerror = () => res(null);
-    } catch(e) { res(null); }
-  });
-}
-async function cacheSet(k, raw){
-  const db = await IDB; if (!db) return;
-  try { db.transaction('raw', 'readwrite').objectStore('raw').put({t: Date.now(), raw}, 'v3:' + k); } catch(e) {}
-}
 function parseRaw(raw){
   const t = raw.trim();
   if (t.startsWith('{')) {
@@ -1074,7 +1061,6 @@ function fetchRegion(r){
     };
     let raw; try { raw = await get(); } catch(e) { raw = await get(); }   // coba ulang sekali
     const out = parseRaw(raw);
-    if (out.rows && out.rows.length) cacheSet(r, raw);
     return out;
   })().catch(e => { console.error(e); return {error: null}; });
 }
@@ -1254,27 +1240,13 @@ async function fetchData(fly, force, partial){
   $('region-sel').value = 'indonesia';   // jaga-jaga jika browser mengembalikan pilihan lama
   applyUrlParams();                      // ?maps=... menimpa tampilan awal dan pilihan di atas
 
-  // 1) mulai ambil data segar dari server SEKARANG, tanpa menunggu cek cache perangkat
+  // Setiap kunjungan memulai fetch jaringan; data IndexedDB lama tidak dipakai untuk menggambar peta.
   const pa = fetchRegion('aceh'), pi = fetchRegion('indonesia');
-  // 2) cek cache di perangkat bersamaan
-  const [ca, ci] = await Promise.all([cacheGet('aceh'), cacheGet('indonesia')]);
-  store.aceh = ca ? Promise.resolve(parseRaw(ca)) : pa;
-  store.indonesia = ci ? Promise.resolve(parseRaw(ci)) : pi;
-
-  if (ca || ci) {
-    // ada cache: langsung tampil, lalu diperbarui diam-diam setelah data segar tiba
-    loadStart('upd');   // bar tetap tampil selama data segar diunduh di latar belakang
-    fetchData(false);
-    const swap = (r, p) => p.then(res => { if (res.rows) { store[r] = p; return true; } return false; });
-    Promise.all([swap('aceh', pa), swap('indonesia', pi)]).then(ok => {
-      (ok.some(Boolean) ? fetchData(false) : Promise.resolve()).finally(loadDone);
-    });
-  } else {
-    // kunjungan pertama: Aceh tampil begitu siap, lalu Indonesia
-    loadStart('dl');    // bar tetap tampil sampai data Indonesia selesai digambar
-    fetchData(false, false, true);
-    pi.then(() => fetchData(false)).finally(loadDone);
-  }
+  store.aceh = pa;
+  store.indonesia = pi;
+  loadStart('dl');    // bilah tetap tampil sampai data Indonesia selesai digambar
+  fetchData(false, false, true);
+  pi.then(() => fetchData(false)).finally(loadDone);
 })();
 </script>
 </body>
