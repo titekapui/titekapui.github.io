@@ -1,0 +1,2 @@
+latitude,longitude,frp,confidence,acq_date,acq_time,daynight,satelit,sumber
+-0.5437,116.0485,36.8,provisional,2026-12-12,0750,D,Himawari-9-AWS,NOAA AWS AHI B07-B14 thermal anomaly
