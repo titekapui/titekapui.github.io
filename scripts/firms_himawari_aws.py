@@ -101,8 +101,8 @@ def detect(slot, paths, threshold):
         land = globe.is_land(lats[yy, xx], lons[yy, xx])
         yy, xx = yy[land], xx[land]
     rows = []
-    for y, x in zip(yy[::4], xx[::4]):
-        # Avoid publishing adjacent pixels as hundreds of duplicate points.
+    for y, x in zip(yy, xx):
+        # Keep every qualifying pixel; spatial deduplication below handles neighbors.
         rows.append({
             "latitude": round(float(lats[y, x]), 4),
             "longitude": round(float(lons[y, x]), 4),
@@ -114,7 +114,7 @@ def detect(slot, paths, threshold):
             "satelit": "Himawari-9-AWS",
             "sumber": "NOAA AWS AHI B07-B14 thermal anomaly",
         })
-    # Satu marker per sel ~5 km, menyimpan anomali tertinggi untuk membatasi
+    # Satu marker per sel ~1 km, menyimpan anomali tertinggi untuk membatasi
     # duplikasi piksel dan menjaga ukuran keluaran statis tetap wajar.
     best = {}
     for row in rows:
@@ -152,8 +152,8 @@ def main():
     with tempfile.TemporaryDirectory(prefix="himawari-aws-") as d:
         paths = download_hsd(keys, d)
         rows = detect(slot, paths, a.threshold)
-    if not rows:
-        raise RuntimeError(f"slot {slot:%Y-%m-%d %H:%MZ} tidak menghasilkan anomali panas")
+    # Slot terbaru yang berhasil diproses tetap diterbitkan walau tidak ada anomali,
+    # agar data lama tidak tertinggal di peta seolah-olah masih merupakan deteksi terbaru.
     write(rows, a.output_csv, a.output_json, slot)
     print(f"AWS Himawari: slot {slot:%Y-%m-%d %H:%MZ}, {len(rows)} anomali panas provisional")
 
