@@ -196,7 +196,7 @@ const tr = {
   ace:{
     title:"MONITOR TITEK APUI",
     tipMap:"Peuta", tipSat:"Sateulit", tipDark:"Seupot", tipSmoke:"Citra Asap VIIRS/MODIS True Color", tipHimImage:"Citra Himawari-9 NOAA/JMA",
-    tipRegion:"Lokasi", tipSatSel:"Sateulit", allSat:"Bandum Sateulit",
+    tipRegion:"Lokasi", tipSatSel:"Sateulit", allSat:"Bandum Sateulit + Himawari-9",
     tipRefresh:"Seubaro", tipTheme:"Tema", tipInfo:"Info", tipLocate:"Lokasi Lon", tipShare:"Bagikan", shareCopied:"Tautan disalin", tipDl:"Unduh", noData:"Hana data nyang jeut ta unduh",
     geoOpt:"Sertakan nan teumpat (leubèh lama)", geoSea:"(di laot / hana alamat)", geoCancel:"Klik untuk batal",
     geoSkip:"{n} lokasi belum na nan teumpat. Unduh lom untuk neulanjut.", geoFail:"Layanan nan teumpat geutulak. Sabagian nan kosong.",
@@ -210,7 +210,7 @@ const tr = {
   id:{
     title:"MONITORING TITIK API",
     tipMap:"Peta", tipSat:"Satelit", tipDark:"Gelap", tipSmoke:"Citra Asap VIIRS/MODIS True Color", tipHimImage:"Citra Himawari-9 NOAA/JMA",
-    tipRegion:"Lokasi", tipSatSel:"Satelit", allSat:"Semua Satelit",
+    tipRegion:"Lokasi", tipSatSel:"Satelit", allSat:"Semua Satelit + Himawari-9",
     tipRefresh:"Refresh", tipTheme:"Tema", tipInfo:"Info", tipLocate:"Lokasi saya", tipShare:"Bagikan tautan", shareCopied:"Tautan disalin", tipDl:"Unduh data", noData:"Tidak ada data untuk diunduh",
     geoOpt:"Sertakan nama tempat (lebih lama)", geoSea:"(di laut / tanpa alamat)", geoCancel:"Klik untuk batal",
     geoSkip:"{n} lokasi belum dicari nama tempatnya. Unduh lagi untuk melanjutkan.", geoFail:"Layanan nama tempat menolak permintaan. Sebagian nama kosong.",
@@ -224,7 +224,7 @@ const tr = {
   en:{
     title:"HOTSPOT MONITORING",
     tipMap:"Map", tipSat:"Satellite", tipDark:"Dark", tipSmoke:"Smoke imagery VIIRS/MODIS True Color", tipHimImage:"NOAA/JMA Himawari-9 imagery",
-    tipRegion:"Location", tipSatSel:"Satellite", allSat:"All Satellites",
+    tipRegion:"Location", tipSatSel:"Satellite", allSat:"All Satellites + Himawari-9",
     tipRefresh:"Refresh", tipTheme:"Theme", tipInfo:"Info", tipLocate:"My location", tipShare:"Share link", shareCopied:"Link copied", tipDl:"Download data", noData:"No data to download",
     geoOpt:"Include place names (slower)", geoSea:"(at sea / no address)", geoCancel:"Click to cancel",
     geoSkip:"{n} locations have no place name yet. Download again to continue.", geoFail:"The place-name service refused requests. Some names are empty.",
@@ -503,8 +503,9 @@ function setHimawari(on){
   else { map.removeLayer(hwLayer); renderLegend(); }
   syncUrl();
 }
-// Himawari mengikuti pilihan di dropdown satelit: 'himawari' = hanya Himawari, 'all_hw' = semua NASA + Himawari
-function syncHw(){ const v = $('sat-sel').value; setHimawari(v === 'himawari' || v === 'all_hw'); renderLegend(); }
+// Himawari mengikuti pilihan di dropdown satelit: 'himawari' = hanya Himawari,
+// 'all'/'all_hw' = semua NASA + Himawari.
+function syncHw(){ const v = $('sat-sel').value; setHimawari(v === 'himawari' || v === 'all' || v === 'all_hw'); renderLegend(); }
 $('hw-sel').onchange = () => { renderHimawari(); fetchData(false); syncUrl(); };   // rentang waktu berlaku untuk NASA & Himawari
 setInterval(() => {
   if (!map.hasLayer(hwLayer) || document.hidden) return;
@@ -1061,7 +1062,7 @@ function setNasaVisible(on){
   });
 }
 async function fetchData(fly, force, partial){
-  const rawSat = $('sat-sel').value, sat = rawSat === 'all_hw' ? 'all' : rawSat;   // all_hw = semua satelit NASA + Himawari
+  const rawSat = $('sat-sel').value, sat = rawSat === 'all_hw' ? 'all' : rawSat;   // all/all_hw = semua satelit NASA + Himawari
   const selRegion = $('region-sel').value;
   const region = partial ? 'aceh' : selRegion;
   const token = ++renderToken;
