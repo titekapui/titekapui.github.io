@@ -77,7 +77,7 @@ jobs:
 
           if [ "$AWS_HW_OK" -eq 0 ]; then
             python scripts/himawari_wilayah.py \
-              himawari/hotspots-ringan.json \
+              out/himawari/hotspots-ringan.json \
               out/himawari/hotspots-wilayah.json \
               out/himawari/places.json
           else
