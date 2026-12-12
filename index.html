@@ -418,7 +418,7 @@ Object.assign(tr.en,  {satAllHw:"All + Himawari-9", tipHw:"Himawari-9 thermal in
 // Marker Himawari memakai canvas yang sama dengan titik NASA (tanpa pane khusus),
 // supaya klik sampai ke marker. Urutan gambar diatur lewat bringToBack().
 const hwLayer = L.layerGroup();
-let hwData = null, hwShown = 0, hwBusy = false, lastDataAt = Date.now();
+let hwData = null, hwShown = 0, nasaShown = 0, hwBusy = false, lastDataAt = Date.now();
 const hwWib = ms => new Date(ms + 7*3600e3).toISOString();
 
 async function loadHimawari(){
@@ -493,7 +493,9 @@ function renderHimawari(){
     });
     hwLayer.eachLayer(l => l.bringToBack());   // di bawah titik NASA, tetap bisa diklik
   }
-  if ($('sat-sel').value === 'himawari') $('count-val').innerText = hwShown;   // mode Himawari saja: hitung titik Himawari
+  const satMode = $('sat-sel').value;
+  if (satMode === 'himawari') $('count-val').innerText = hwShown;
+  else if (satMode === 'all' || satMode === 'all_hw') $('count-val').innerText = nasaShown + hwShown;
   renderLegend();
 }
 
@@ -1098,7 +1100,7 @@ async function fetchData(fly, force, partial){
     const failed = sources.filter(src => src.rows === undefined);
     if (failed.length === sources.length) {
       showError(failed[0].error || undefined);
-      fireLayer.clearLayers(); acehLayer.clearLayers(); $('count-val').innerText = 0; lastRows = [];
+      fireLayer.clearLayers(); acehLayer.clearLayers(); nasaShown = 0; $('count-val').innerText = 0; lastRows = [];
       return;
     }
     const rowsAll = sources.flatMap(src => src.rows || []);
@@ -1200,7 +1202,8 @@ async function fetchData(fly, force, partial){
     });
 
     fireLayer.addLayers(markers);
-    $('count-val').innerText = seen.size;
+    nasaShown = seen.size;
+    $('count-val').innerText = nasaShown + ((rawSat === 'all' || rawSat === 'all_hw') ? hwShown : 0);
     exportRows.sort((x, y) => (y['Tanggal'] + y['Jam (WIB)']).localeCompare(x['Tanggal'] + x['Jam (WIB)']) || y['Energi (MW)'] - x['Energi (MW)']);
     exportRows.forEach((r, i) => r['No'] = i + 1);
     lastRows = exportRows;
