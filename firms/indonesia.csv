@@ -1,0 +1,334 @@
+latitude,longitude,frp,confidence,acq_date,acq_time,daynight,satelit,jumlah_deteksi,kabupaten,provinsi
+-0.38053,116.58306,110.56,nominal,2026-12-26,0552,D,noaa21,1,Kutai Kartanegara,Kalimantan Timur
+-1.38728,121.73192,99.84,nominal,2026-12-25,0527,D,noaa20,3,Morowali Utara,Sulawesi Tengah
+-2.57749,121.3812,53.16,nominal,2026-12-25,0527,D,noaa20+noaa21,2,Luwu Timur,Sulawesi Selatan
+0.38219,116.148,49.59,88,2026-12-26,0756,D,terra_aqua+noaa21+noaa20,4,Kutai Kartanegara,Kalimantan Timur
+-2.57493,121.3819,47.93,nominal,2026-12-26,0552,D,noaa20+noaa21,4,Luwu Timur,Sulawesi Selatan
+-1.3892,121.83082,46.29,nominal,2026-12-25,0527,D,noaa20,1,Morowali Utara,Sulawesi Tengah
+0.34034,117.51049,42.75,89,2026-12-26,0754,D,terra_aqua,1,Kutai Timur,Kalimantan Timur
+-2.57458,121.38642,41.94,nominal,2026-12-25,0429,D,noaa21,1,Luwu Timur,Sulawesi Selatan
+3.43514,113.49545,41.69,nominal,2026-12-26,0512,D,noaa20,1,Bintulu,Sarawak
+3.44132,113.49435,41.69,nominal,2026-12-26,0512,D,noaa20,2,Bintulu,Sarawak
+0.88226,116.90605,39.5,nominal,2026-12-26,0554,D,noaa20+noaa21,3,Kutai Timur,Kalimantan Timur
+-2.28752,121.67418,33.38,89,2026-12-26,0754,D,terra_aqua,1,Morowali,Sulawesi Tengah
+-1.59132,122.03279,32.41,nominal,2026-12-26,0552,D,noaa21,1,Morowali Utara,Sulawesi Tengah
+6.11021,116.17443,31.28,nominal,2026-12-25,0529,D,noaa20,2,Kota Kinabalu,Sabah
+-0.54797,115.57731,30.25,nominal,2026-12-25,0612,D,noaa21,1,Kutai Barat,Kalimantan Timur
+-1.1418,114.87216,29.52,0,2026-12-26,0754,D,terra_aqua,1,Barito Utara,Kalimantan Tengah
+-2.30143,121.37282,28.34,nominal,2026-12-26,0510,D,noaa20+noaa21,4,Morowali Utara,Sulawesi Tengah
+6.20827,125.39783,27.41,83,2026-12-25,0720,D,terra_aqua,1,,Sarangani
+-1.6791,121.92551,27.34,nominal,2026-12-26,0510,D,noaa20+noaa21,4,Morowali Utara,Sulawesi Tengah
+4.03328,117.35135,24.17,79,2026-12-26,0756,D,terra_aqua+noaa20,2,Nunukan,Kalimantan Utara
+-0.32166,115.89574,22.03,nominal,2026-12-26,0552,D,noaa21,2,Kutai Barat,Kalimantan Timur
+1.35386,116.61533,21.41,nominal,2026-12-26,0554,D,noaa20+noaa21,2,Kutai Timur,Kalimantan Timur
+4.57783,116.43114,21.11,nominal,2026-12-25,0614,D,noaa21,2,Nabawan,Sabah
+0.16685,116.68359,20.95,nominal,2026-12-25,0527,D,noaa20,1,Kutai Kartanegara,Kalimantan Timur
+-0.8533,116.94403,20.64,77,2026-12-26,0754,D,terra_aqua,1,Kutai Kartanegara,Kalimantan Timur
+-2.28885,121.66515,20.22,84,2026-12-26,0754,D,terra_aqua,1,Morowali,Sulawesi Tengah
+1.33519,116.68924,19.3,59,2026-12-26,0756,D,terra_aqua+noaa21+noaa20,5,Kutai Timur,Kalimantan Timur
+3.47378,116.61141,18.34,nominal,2026-12-26,0554,D,noaa21,2,Malinau,Kalimantan Utara
+-1.46214,127.44157,16.56,49,2026-12-25,0718,D,terra_aqua,1,Halmahera Selatan,Maluku Utara
+6.26722,125.19696,15.37,nominal,2026-12-25,0431,D,noaa21,2,General Santos,Soccsksargen
+0.60775,117.10609,15.18,nominal,2026-12-25,0527,D,noaa20,2,Kutai Timur,Kalimantan Timur
+0.12933,116.70168,14.65,nominal,2026-12-26,0552,D,noaa20+noaa21,4,Kutai Kartanegara,Kalimantan Timur
+-2.05167,119.50552,14.63,nominal,2026-12-26,0552,D,noaa21,1,Mamuju Tengah,Sulawesi Barat
+-0.16523,115.98589,14.57,nominal,2026-12-25,0612,D,noaa21,1,Kutai Barat,Kalimantan Timur
+3.95022,113.89027,14.14,67,2026-12-26,0756,D,terra_aqua,1,Subis,Sarawak
+3.94201,113.89664,14.0,68,2026-12-26,0756,D,terra_aqua,1,Subis,Sarawak
+0.12449,116.70677,13.82,nominal,2026-12-26,0510,D,noaa20+noaa21,6,Kutai Kartanegara,Kalimantan Timur
+-4.05825,121.90208,13.81,nominal,2026-12-26,0552,D,noaa21,1,Kolaka Timur,Sulawesi Tenggara
+-1.06913,115.03153,13.42,nominal,2026-12-26,0552,D,noaa21,1,Barito Utara,Kalimantan Tengah
+0.12254,116.70731,13.39,nominal,2026-12-26,0552,D,noaa20+noaa21,8,Kutai Kartanegara,Kalimantan Timur
+-2.62388,121.53132,13.26,nominal,2026-12-25,0609,D,noaa21,2,Luwu Timur,Sulawesi Selatan
+-1.96198,116.38198,13.07,nominal,2026-12-26,0552,D,noaa20+noaa21,3,Paser,Kalimantan Timur
+1.0181,116.85455,12.88,nominal,2026-12-26,0554,D,noaa21,1,Kutai Timur,Kalimantan Timur
+6.19908,125.34349,12.83,nominal,2026-12-25,0529,D,terra_aqua+noaa20+noaa21,4,,Sarangani
+-8.49632,116.87235,12.77,low,2026-12-25,0525,D,noaa20,2,Sumbawa Barat,Nusa Tenggara Barat
+-0.87739,117.06839,12.76,72,2026-12-26,0754,D,terra_aqua,1,Kutai Kartanegara,Kalimantan Timur
+-1.97238,123.80084,12.75,0,2026-12-25,0718,D,terra_aqua,1,Banggai Laut,Sulawesi Tengah
+-2.83011,122.1749,12.74,nominal,2026-12-25,0527,D,noaa20,1,Morowali,Sulawesi Tengah
+-0.29048,116.04963,12.72,nominal,2026-12-26,0552,D,noaa21,1,Kutai Barat,Kalimantan Timur
+-3.87024,122.39766,12.7,nominal,2026-12-25,0429,D,noaa20+noaa21,3,Konawe,Sulawesi Tenggara
+6.04766,124.90367,12.26,nominal,2026-12-25,0431,D,noaa21,2,T'Boli,South Cotabato
+-3.77899,122.33888,12.23,nominal,2026-12-25,0527,D,noaa20,1,Konawe Utara,Sulawesi Tenggara
+0.59126,120.38174,12.05,nominal,2026-12-26,0510,D,noaa20,2,Parigi Moutong,Sulawesi Tengah
+-1.4769,115.16535,12.03,nominal,2026-12-26,0552,D,noaa21,1,Barito Selatan,Kalimantan Tengah
+2.27369,117.9996,11.98,nominal,2026-12-26,0510,D,terra_aqua+noaa20,4,Berau,Kalimantan Timur
+-2.00902,121.43118,11.72,nominal,2026-12-26,0510,D,terra_aqua+noaa20,2,Morowali Utara,Sulawesi Tengah
+-0.75958,128.27354,11.61,nominal,2026-12-26,0510,D,noaa20+noaa21,2,Halmahera Selatan,Maluku Utara
+-0.32366,115.81414,11.59,68,2026-12-26,0754,D,terra_aqua,1,Kutai Barat,Kalimantan Timur
+-8.11102,112.92523,11.59,nominal,2026-12-25,0609,D,noaa21,1,Lumajang,Jawa Timur
+3.277,113.07155,11.57,nominal,2026-12-26,0512,D,noaa20+noaa21,3,Bintulu,Sarawak
+-1.42015,120.96689,11.34,nominal,2026-12-26,0552,D,noaa21,1,Tojo Una-Una,Sulawesi Tengah
+6.11864,100.5568,11.28,nominal,2026-12-25,1851,N,noaa21,1,,Kedah
+0.11535,116.70582,11.13,nominal,2026-12-25,0527,D,noaa20,2,Kutai Kartanegara,Kalimantan Timur
+0.11919,116.70525,11.13,nominal,2026-12-25,0527,D,noaa20,2,Kutai Kartanegara,Kalimantan Timur
+-0.29703,116.05485,11.1,nominal,2026-12-26,0552,D,noaa21,1,Kutai Barat,Kalimantan Timur
+6.45764,116.4878,10.95,nominal,2026-12-26,0554,D,noaa21,1,Kota Belud,Sabah
+-1.632,112.45271,10.64,nominal,2026-12-26,0552,D,noaa21,1,Kotawaringin Timur,Kalimantan Tengah
+2.78052,125.40667,10.59,nominal,2026-12-25,1711,N,noaa21,2,Kepulauan Siau Tagulandang Biaro,Sulawesi Utara
+-1.0685,115.51505,10.5,55,2026-12-26,0754,D,terra_aqua,1,Barito Utara,Kalimantan Tengah
+2.7779,125.40853,10.33,nominal,2026-12-25,0529,D,noaa20,1,Kepulauan Siau Tagulandang Biaro,Sulawesi Utara
+-4.19816,122.68272,10.22,nominal,2026-12-25,0527,D,noaa20,1,Konawe Selatan,Sulawesi Tenggara
+0.21711,116.8158,10.14,low,2026-12-26,0552,D,noaa21,1,Kutai Kartanegara,Kalimantan Timur
+0.10315,116.70565,10.11,nominal,2026-12-26,0552,D,noaa21,1,Kutai Kartanegara,Kalimantan Timur
+1.49818,127.63844,10.07,nominal,2026-12-25,1713,N,noaa21,2,Halmahera Barat,Maluku Utara
+1.4952,127.6327,10.07,nominal,2026-12-25,1713,N,noaa21,1,Halmahera Barat,Maluku Utara
+-0.04979,116.41657,10.06,nominal,2026-12-26,0552,D,noaa20+noaa21,2,Kutai Kartanegara,Kalimantan Timur
+-2.82874,122.17498,9.98,nominal,2026-12-26,0510,D,noaa20+noaa21,3,Morowali,Sulawesi Tengah
+-2.01172,121.41827,9.83,nominal,2026-12-26,0552,D,noaa20+noaa21,2,Morowali Utara,Sulawesi Tengah
+-2.44789,116.39938,9.66,nominal,2026-12-26,0552,D,noaa21,1,Kotabaru,Kalimantan Selatan
+6.2099,125.4086,9.59,67,2026-12-25,0720,D,terra_aqua,1,,Sarangani
+1.34148,116.68842,9.42,nominal,2026-12-26,0554,D,noaa21,2,Kutai Timur,Kalimantan Timur
+0.12445,116.67024,9.4,nominal,2026-12-26,0552,D,noaa21,1,Kutai Kartanegara,Kalimantan Timur
+5.99827,124.92215,9.37,nominal,2026-12-25,0431,D,noaa21,1,Maasim,Sarangani
+2.92188,113.03977,9.35,nominal,2026-12-25,0612,D,noaa21,1,Tatau,Sarawak
+-0.6945,115.94715,9.33,63,2026-12-26,0754,D,terra_aqua,1,Kutai Barat,Kalimantan Timur
+-3.87132,122.39612,9.15,61,2026-12-26,0754,D,terra_aqua+noaa20,4,Konawe,Sulawesi Tenggara
+0.81602,116.96377,8.93,nominal,2026-12-26,0510,D,noaa20,4,Kutai Timur,Kalimantan Timur
+2.72364,112.34294,8.92,nominal,2026-12-25,0529,D,noaa20,1,Mukah,Sarawak
+3.27758,113.07159,8.8,nominal,2026-12-25,0529,D,noaa20+noaa21,3,Bintulu,Sarawak
+-0.33928,116.53218,8.8,nominal,2026-12-26,0552,D,noaa21,2,Kutai Kartanegara,Kalimantan Timur
+0.12229,116.69996,8.74,nominal,2026-12-25,0527,D,noaa20+noaa21,4,Kutai Kartanegara,Kalimantan Timur
+0.11768,116.67586,8.62,low,2026-12-26,0552,D,noaa21,2,Kutai Kartanegara,Kalimantan Timur
+-3.23848,126.00163,8.54,nominal,2026-12-25,0527,D,noaa20,1,Buru Selatan,Maluku
+0.19175,117.43048,8.37,65,2026-12-26,0754,D,terra_aqua,1,Kutai Timur,Kalimantan Timur
+-0.37343,116.28763,8.31,nominal,2026-12-26,0552,D,noaa21,1,Kutai Barat,Kalimantan Timur
+-2.0099,121.43263,8.26,nominal,2026-12-25,0527,D,noaa20,1,Morowali Utara,Sulawesi Tengah
+1.33176,116.67387,8.11,nominal,2026-12-26,0554,D,noaa21,1,Kutai Timur,Kalimantan Timur
+6.11891,124.3488,8.08,nominal,2026-12-25,0529,D,noaa20,1,Palimbang,Sultan Kudarat
+-1.62998,121.14091,8.03,nominal,2026-12-25,0527,D,noaa20,1,Morowali Utara,Sulawesi Tengah
+6.21093,125.3415,7.99,nominal,2026-12-25,0431,D,noaa20+noaa21,2,,Sarangani
+0.50836,127.89379,7.85,nominal,2026-12-25,0527,D,noaa20+noaa21,4,Halmahera Tengah,Maluku Utara
+0.50992,127.89507,7.85,nominal,2026-12-26,0510,D,noaa20,1,Halmahera Tengah,Maluku Utara
+-0.64929,117.27414,7.67,nominal,2026-12-25,1711,N,noaa21,2,Kutai Kartanegara,Kalimantan Timur
+-1.9607,116.3812,7.56,nominal,2026-12-26,0552,D,noaa21,1,Paser,Kalimantan Timur
+4.97745,112.98499,7.46,nominal,2026-12-25,0614,D,noaa20+noaa21,2,,(Laut / tanpa alamat)
+-0.93255,121.50938,7.45,nominal,2026-12-25,0527,D,noaa20,1,Tojo Una-Una,Sulawesi Tengah
+-1.45762,127.43571,7.4,nominal,2026-12-26,0510,D,noaa20,3,Halmahera Selatan,Maluku Utara
+5.44815,105.37843,7.4,nominal,2026-12-26,0557,D,noaa21,1,,(Laut / tanpa alamat)
+-3.03304,119.1771,7.39,nominal,2026-12-26,0510,D,noaa20,2,Mamasa,Sulawesi Barat
+0.78384,127.38136,7.29,nominal,2026-12-26,0412,D,noaa21,1,Ternate,Maluku Utara
+-2.80032,115.31526,7.21,nominal,2026-12-25,0527,D,noaa20,3,Hulu Sungai Selatan,Kalimantan Selatan
+-4.17723,122.622,7.16,nominal,2026-12-25,0429,D,noaa21,1,Konawe Selatan,Sulawesi Tenggara
+5.2456,115.23774,7.14,nominal,2026-12-25,1711,N,noaa21,2,Bandar Victoria,Labuan
+-2.77421,121.67434,7.05,nominal,2026-12-26,0510,D,noaa20,3,Luwu Timur,Sulawesi Selatan
+-0.03427,117.41302,7.03,64,2026-12-26,0754,D,terra_aqua,1,Kutai Kartanegara,Kalimantan Timur
+-2.83222,122.16106,7.0,nominal,2026-12-25,0527,D,noaa20,2,Morowali,Sulawesi Tengah
+3.53713,113.29675,6.99,nominal,2026-12-26,0554,D,noaa21,2,Bintulu,Sarawak
+-3.60089,126.19251,6.96,low,2026-12-26,0508,D,noaa20,2,Buru Selatan,Maluku
+2.96695,113.50726,6.96,nominal,2026-12-26,0554,D,noaa20+noaa21,2,Sebauh,Sarawak
+0.12115,116.6983,6.93,nominal,2026-12-26,0552,D,noaa21,1,Kutai Kartanegara,Kalimantan Timur
+0.78702,117.02006,6.86,nominal,2026-12-26,0554,D,noaa21,1,Kutai Timur,Kalimantan Timur
+-4.10373,119.78153,6.85,nominal,2026-12-25,0609,D,noaa21,1,Sidenreng Rappang,Sulawesi Selatan
+1.26098,117.02174,6.67,nominal,2026-12-26,0554,D,noaa21,1,Kutai Timur,Kalimantan Timur
+-1.56525,122.22086,6.62,nominal,2026-12-26,0510,D,noaa20,1,,Sulawesi Tengah
+0.81364,116.96288,6.59,nominal,2026-12-26,0554,D,noaa21,1,Kutai Timur,Kalimantan Timur
+5.24396,115.23871,6.57,high,2026-12-25,0614,D,noaa21,1,Bandar Victoria,Labuan
+-3.87114,122.40285,6.55,nominal,2026-12-25,0527,D,noaa20,2,Konawe,Sulawesi Tenggara
+-0.7345,117.0415,6.52,nominal,2026-12-25,0527,D,noaa20,1,Kutai Kartanegara,Kalimantan Timur
+-0.50523,117.22318,6.48,65,2026-12-26,0754,D,terra_aqua,1,Samarinda,Kalimantan Timur
+-0.75967,116.2577,6.47,nominal,2026-12-26,0552,D,noaa21,1,Kutai Barat,Kalimantan Timur
+1.31161,120.85197,6.46,low,2026-12-26,0510,D,noaa20,1,Tolitoli,Sulawesi Tengah
+-2.83622,122.17935,6.43,nominal,2026-12-25,0527,D,noaa20,1,Morowali,Sulawesi Tengah
+-1.19834,102.77492,6.42,nominal,2026-12-25,0612,D,noaa21,2,Tanjung Jabung Barat,Jambi
+1.07102,117.09522,6.37,nominal,2026-12-26,0554,D,noaa21,2,Kutai Timur,Kalimantan Timur
+1.11126,117.11575,6.32,nominal,2026-12-26,0554,D,noaa20+noaa21,2,Kutai Timur,Kalimantan Timur
+-1.26637,114.85978,6.21,nominal,2026-12-26,0510,D,noaa20,1,Barito Utara,Kalimantan Tengah
+-3.87316,122.40442,6.14,nominal,2026-12-26,0508,D,noaa20,3,Konawe,Sulawesi Tenggara
+0.93138,117.69037,6.05,52,2026-12-26,0756,D,terra_aqua,1,Kutai Timur,Kalimantan Timur
+-1.89022,115.86184,6.02,nominal,2026-12-25,1810,N,noaa20,4,Paser,Kalimantan Timur
+-1.45811,127.43663,6.02,nominal,2026-12-25,1711,N,noaa21,1,Halmahera Selatan,Maluku Utara
+-0.14728,116.76423,5.96,nominal,2026-12-26,0552,D,noaa21,1,Kutai Kartanegara,Kalimantan Timur
+-1.49862,121.62128,5.9,nominal,2026-12-26,0510,D,noaa20,1,Morowali Utara,Sulawesi Tengah
+5.99339,125.63625,5.9,nominal,2026-12-25,0431,D,noaa21,1,Jose Abad Santos,Davao Occidental
+1.49783,127.6249,5.89,nominal,2026-12-25,1628,N,noaa20,2,Halmahera Barat,Maluku Utara
+4.05443,114.01685,5.88,nominal,2026-12-25,0614,D,noaa21,1,Beluru,Sarawak
+-0.61161,114.65504,5.86,nominal,2026-12-26,0552,D,noaa21,1,Murung Raya,Kalimantan Tengah
+5.44615,105.3797,5.85,nominal,2026-12-25,0614,D,noaa21,2,,(Laut / tanpa alamat)
+-1.56424,127.42638,5.82,nominal,2026-12-26,0510,D,noaa20,2,Halmahera Selatan,Maluku Utara
+-3.90273,122.41824,5.73,nominal,2026-12-25,0527,D,noaa20,2,Konawe,Sulawesi Tenggara
+-1.38013,121.73444,5.73,nominal,2026-12-25,0527,D,noaa20,2,Morowali Utara,Sulawesi Tengah
+-2.83116,122.16798,5.72,nominal,2026-12-25,0527,D,noaa20,1,Morowali,Sulawesi Tengah
+3.65431,113.90001,5.64,nominal,2026-12-26,0554,D,noaa21,1,Subis,Sarawak
+-4.19487,122.71708,5.63,nominal,2026-12-26,0508,D,noaa20,1,Konawe Selatan,Sulawesi Tenggara
+3.28841,113.3278,5.6,nominal,2026-12-25,0614,D,noaa21,1,Bintulu,Sarawak
+6.14482,125.50785,5.59,nominal,2026-12-25,0529,D,noaa20,1,,Sarangani
+-4.07932,122.97104,5.58,nominal,2026-12-26,0508,D,noaa20,1,Konawe Kepulauan,Sulawesi Tenggara
+0.03545,117.2695,5.57,nominal,2026-12-25,0527,D,noaa20,1,Kutai Timur,Kalimantan Timur
+3.60445,112.41051,5.57,nominal,2026-12-25,0614,D,noaa21,1,,(Laut / tanpa alamat)
+-0.49921,117.23022,5.56,nominal,2026-12-26,0552,D,noaa21,1,Samarinda,Kalimantan Timur
+3.77742,113.81078,5.54,nominal,2026-12-26,0554,D,noaa20+noaa21,3,Subis,Sarawak
+6.20108,125.33792,5.52,nominal,2026-12-25,0431,D,noaa21,1,,Sarangani
+0.11853,116.73098,5.49,nominal,2026-12-26,0552,D,noaa21,1,Kutai Kartanegara,Kalimantan Timur
+0.12158,116.7259,5.49,nominal,2026-12-26,0552,D,noaa21,1,Kutai Kartanegara,Kalimantan Timur
+-1.38214,122.4813,5.46,nominal,2026-12-25,0527,D,noaa20,1,,Sulawesi Tengah
+4.66811,114.51104,5.45,nominal,2026-12-26,0554,D,noaa21,1,,Brunei
+-0.86883,128.35976,5.4,nominal,2026-12-25,0429,D,noaa21,1,Halmahera Selatan,Maluku Utara
+-8.31804,116.19099,5.38,nominal,2026-12-25,0609,D,noaa21,1,Lombok Utara,Nusa Tenggara Barat
+-4.07027,119.81112,5.27,nominal,2026-12-25,0527,D,noaa20,1,Sidenreng Rappang,Sulawesi Selatan
+-0.18928,116.08939,5.25,nominal,2026-12-25,0527,D,noaa20,1,Kutai Kartanegara,Kalimantan Timur
+0.1291,116.69859,5.23,nominal,2026-12-25,0612,D,noaa20+noaa21,3,Kutai Kartanegara,Kalimantan Timur
+3.60509,112.41374,5.23,nominal,2026-12-26,0512,D,noaa20+noaa21,2,,(Laut / tanpa alamat)
+-0.32773,115.8801,5.2,nominal,2026-12-26,0552,D,noaa21,1,Kutai Barat,Kalimantan Timur
+1.33005,116.6718,5.18,nominal,2026-12-25,0612,D,noaa21,1,Kutai Timur,Kalimantan Timur
+-3.90238,122.41834,5.17,nominal,2026-12-26,0508,D,noaa20,1,Konawe,Sulawesi Tenggara
+-8.92463,116.76347,5.15,low,2026-12-25,0525,D,noaa20,1,Sumbawa Barat,Nusa Tenggara Barat
+0.07696,110.72833,5.05,nominal,2026-12-26,0650,D,noaa20,1,Sanggau,Kalimantan Barat
+-2.30694,121.68871,4.99,nominal,2026-12-26,0510,D,noaa20,1,Morowali,Sulawesi Tengah
+-0.48822,117.39059,4.95,nominal,2026-12-25,0527,D,noaa20,1,Kutai Kartanegara,Kalimantan Timur
+6.1115,116.17262,4.94,nominal,2026-12-26,0554,D,noaa20+noaa21,2,Kota Kinabalu,Sabah
+0.13003,116.70617,4.86,nominal,2026-12-26,0552,D,noaa21,1,Kutai Kartanegara,Kalimantan Timur
+0.9565,118.35843,4.85,47,2026-12-26,0756,D,terra_aqua,1,Kutai Timur,Kalimantan Timur
+0.57257,116.6831,4.84,nominal,2026-12-26,0554,D,noaa21,1,Kutai Timur,Kalimantan Timur
+3.28705,113.08394,4.83,nominal,2026-12-26,0554,D,noaa20+noaa21,2,Bintulu,Sarawak
+-2.29975,121.66853,4.79,nominal,2026-12-25,0527,D,noaa20,1,Morowali,Sulawesi Tengah
+-2.84404,122.19495,4.79,nominal,2026-12-25,1711,N,noaa21,1,Morowali,Sulawesi Tengah
+-9.42289,120.01526,4.75,nominal,2026-12-25,0525,D,noaa20,2,Desa Wunga,Nusa Tenggara Timur
+-1.27211,121.83906,4.69,nominal,2026-12-26,0552,D,noaa21,1,Tojo Una-Una,Sulawesi Tengah
+-1.38021,122.48006,4.68,nominal,2026-12-26,0552,D,noaa21,1,,Sulawesi Tengah
+-2.57088,121.3802,4.67,nominal,2026-12-25,0527,D,noaa20,1,Luwu Timur,Sulawesi Selatan
+-3.87105,122.40121,4.67,nominal,2026-12-26,0508,D,noaa20,1,Konawe,Sulawesi Tenggara
+-1.48925,123.22694,4.67,nominal,2026-12-26,0510,D,noaa20,2,,Sulawesi Tengah
+-2.80946,115.31322,4.66,nominal,2026-12-25,0527,D,noaa20,1,Hulu Sungai Selatan,Kalimantan Selatan
+4.97902,112.98405,4.6,nominal,2026-12-26,0554,D,noaa21,1,,(Laut / tanpa alamat)
+-3.93197,122.3596,4.59,nominal,2026-12-25,0527,D,noaa20,1,Konawe,Sulawesi Tenggara
+0.93277,117.68106,4.57,nominal,2026-12-25,0529,D,noaa20+noaa21,2,Kutai Timur,Kalimantan Timur
+0.64096,116.84991,4.57,nominal,2026-12-26,0510,D,noaa20,1,Kutai Timur,Kalimantan Timur
+-8.27647,123.50913,4.54,nominal,2026-12-25,0525,D,noaa20,1,Lembata,Nusa Tenggara Timur
+-1.12444,122.63855,4.53,nominal,2026-12-26,0510,D,noaa20,1,,Sulawesi Tengah
+-4.48245,120.14296,4.45,nominal,2026-12-25,0527,D,noaa20,1,Bone,Sulawesi Selatan
+-1.05052,121.86298,4.44,nominal,2026-12-26,0510,D,noaa20,2,,Sulawesi Tengah
+5.99213,125.64132,4.43,nominal,2026-12-25,0529,D,noaa20,1,Jose Abad Santos,Davao Occidental
+5.91334,121.0862,4.42,nominal,2026-12-26,0512,D,noaa20,2,,Sulu
+2.77557,125.40592,4.41,nominal,2026-12-26,0510,D,noaa20,2,Kepulauan Siau Tagulandang Biaro,Sulawesi Utara
+0.77904,116.80793,4.4,nominal,2026-12-26,0510,D,noaa20,1,Kutai Timur,Kalimantan Timur
+-0.37087,117.35997,4.4,nominal,2026-12-26,0552,D,noaa21,1,Kutai Kartanegara,Kalimantan Timur
+-2.29732,121.64001,4.35,nominal,2026-12-25,0527,D,noaa20,1,Morowali,Sulawesi Tengah
+0.11132,116.70903,4.33,nominal,2026-12-26,0552,D,noaa21,1,Kutai Kartanegara,Kalimantan Timur
+4.73877,113.74097,4.29,nominal,2026-12-26,0554,D,noaa21,1,,(Laut / tanpa alamat)
+3.9514,113.8969,4.25,nominal,2026-12-26,0554,D,noaa21,1,Subis,Sarawak
+1.19339,117.89464,4.21,42,2026-12-26,0756,D,terra_aqua,1,Kutai Timur,Kalimantan Timur
+-2.27123,121.76547,4.21,low,2026-12-25,0527,D,noaa20,1,Morowali,Sulawesi Tengah
+6.15945,124.4847,4.21,nominal,2026-12-25,0431,D,noaa21,1,Maitum,Sarangani
+6.4826,125.08918,4.2,nominal,2026-12-25,0529,D,noaa20,1,Tampakan,South Cotabato
+6.22334,125.15208,4.18,nominal,2026-12-25,0529,D,noaa20,1,General Santos,Soccsksargen
+0.67189,128.23631,4.17,nominal,2026-12-25,0527,D,noaa20,2,Halmahera Timur,Maluku Utara
+0.67819,128.21912,4.12,nominal,2026-12-25,0431,D,noaa21,1,Halmahera Timur,Maluku Utara
+-1.2883,122.01076,4.11,nominal,2026-12-26,0552,D,noaa21,2,Morowali Utara,Sulawesi Tengah
+-1.31252,121.85162,4.11,nominal,2026-12-26,0552,D,noaa21,1,Tojo Una-Una,Sulawesi Tengah
+-2.21225,115.4954,4.11,nominal,2026-12-26,0552,D,noaa21,1,Balangan,Kalimantan Selatan
+4.9797,112.98259,4.1,nominal,2026-12-25,1808,N,noaa20,2,,(Laut / tanpa alamat)
+3.28123,113.08065,4.1,nominal,2026-12-25,1808,N,noaa20,2,Bintulu,Sarawak
+-2.63171,121.58119,4.08,nominal,2026-12-26,0510,D,noaa20+noaa21,2,Luwu Timur,Sulawesi Selatan
+-2.99673,119.1931,4.07,nominal,2026-12-25,0527,D,noaa20,2,Mamasa,Sulawesi Barat
+-8.27567,123.50698,4.05,nominal,2026-12-26,0508,D,noaa20,1,Lembata,Nusa Tenggara Timur
+-0.47589,115.95608,4.05,nominal,2026-12-26,0552,D,noaa21,1,Kutai Barat,Kalimantan Timur
+5.56226,114.98515,4.02,nominal,2026-12-25,1808,N,noaa20,1,,(Laut / tanpa alamat)
+4.16479,106.22426,4.01,nominal,2026-12-25,1808,N,noaa20,1,,(Laut / tanpa alamat)
+-0.60585,116.7543,3.99,nominal,2026-12-25,0612,D,noaa21,1,Kutai Kartanegara,Kalimantan Timur
+6.2852,124.45375,3.91,nominal,2026-12-25,0529,D,noaa20,1,Lake Sebu,South Cotabato
+2.26718,118.0004,3.84,nominal,2026-12-25,0529,D,noaa20,1,Berau,Kalimantan Timur
+-1.62005,121.95155,3.83,nominal,2026-12-26,0552,D,noaa21,4,Morowali Utara,Sulawesi Tengah
+-1.3013,121.96301,3.77,nominal,2026-12-25,0527,D,noaa20,2,Morowali Utara,Sulawesi Tengah
+-4.54301,121.79886,3.74,nominal,2026-12-25,0527,D,noaa20,1,Bombana,Sulawesi Tenggara
+-1.58965,121.12403,3.74,nominal,2026-12-26,0510,D,noaa20,1,Morowali Utara,Sulawesi Tengah
+-9.82037,130.26801,3.73,nominal,2026-12-25,1632,N,noaa20,1,,(Laut / tanpa alamat)
+-1.1032,116.65824,3.7,nominal,2026-12-26,0552,D,noaa21,1,Penajam Paser Utara,Kalimantan Timur
+-2.8249,122.14225,3.69,nominal,2026-12-25,0527,D,noaa20,1,Morowali,Sulawesi Tengah
+-8.33419,140.29999,3.68,nominal,2026-12-25,1630,N,noaa20,3,Semangga,Papua Selatan
+-0.92105,116.19115,3.68,nominal,2026-12-26,0552,D,noaa21,1,Kutai Barat,Kalimantan Timur
+-1.13347,121.4422,3.66,nominal,2026-12-26,0510,D,noaa20,1,Tojo Una-Una,Sulawesi Tengah
+0.48313,128.00381,3.58,nominal,2026-12-25,1628,N,noaa20,2,Halmahera Tengah,Maluku Utara
+0.15683,115.40356,3.56,nominal,2026-12-26,0552,D,noaa21,1,Mahakam Ulu,Kalimantan Timur
+4.74065,113.74104,3.5,nominal,2026-12-25,0614,D,noaa21,1,,(Laut / tanpa alamat)
+-0.79403,122.22993,3.43,nominal,2026-12-26,0510,D,noaa20,1,,Sulawesi Tengah
+-1.08484,110.41339,3.39,nominal,2026-12-25,0612,D,noaa21,1,Ketapang,Kalimantan Barat
+0.81726,117.63744,3.39,nominal,2026-12-26,0554,D,noaa21,1,Kutai Timur,Kalimantan Timur
+3.06348,116.47144,3.36,nominal,2026-12-25,0612,D,noaa21,1,Malinau,Kalimantan Utara
+-2.57694,121.38496,3.35,nominal,2026-12-25,1711,N,noaa21,2,Luwu Timur,Sulawesi Selatan
+-3.87206,122.39597,3.35,nominal,2026-12-25,1713,N,noaa21,2,Konawe,Sulawesi Tenggara
+-8.33537,140.30835,3.27,nominal,2026-12-25,1630,N,noaa20,2,Semangga,Papua Selatan
+-0.37172,116.18739,3.26,nominal,2026-12-26,0510,D,noaa20,1,Kutai Barat,Kalimantan Timur
+-1.52232,121.60148,3.21,nominal,2026-12-25,0527,D,noaa20,1,Morowali Utara,Sulawesi Tengah
+-1.98656,119.33218,3.18,nominal,2026-12-25,0527,D,noaa20,1,Mamuju Tengah,Sulawesi Barat
+-3.8734,122.41027,3.15,nominal,2026-12-25,0527,D,noaa20,1,Konawe,Sulawesi Tenggara
+-4.12199,119.76643,3.13,nominal,2026-12-25,0527,D,noaa20,1,Sidenreng Rappang,Sulawesi Selatan
+-1.69412,127.47957,3.1,nominal,2026-12-26,0510,D,noaa20,1,Halmahera Selatan,Maluku Utara
+-0.71362,128.20476,3.1,nominal,2026-12-25,0429,D,noaa21,1,Halmahera Selatan,Maluku Utara
+-1.35177,122.44926,3.06,nominal,2026-12-26,0510,D,noaa20,1,,Sulawesi Tengah
+1.5348,127.93301,3.06,nominal,2026-12-25,0431,D,noaa21,1,Halmahera Utara,Maluku Utara
+5.61653,114.88886,3.05,nominal,2026-12-25,1711,N,noaa21,1,,(Laut / tanpa alamat)
+-2.01199,121.41889,3.03,nominal,2026-12-25,0527,D,noaa20,1,Morowali Utara,Sulawesi Tengah
+6.16213,125.38631,3.02,nominal,2026-12-25,0529,D,noaa20,1,,Sarangani
+-2.87849,122.16879,3.01,nominal,2026-12-25,0527,D,noaa20,1,Morowali,Sulawesi Tengah
+-0.91806,122.91715,3.0,nominal,2026-12-26,0510,D,noaa20,1,Luwuk,Sulawesi Tengah
+-4.53224,121.55719,2.99,nominal,2026-12-25,0527,D,noaa20,1,Kolaka,Sulawesi Tenggara
+-1.10802,122.70272,2.98,nominal,2026-12-26,0510,D,noaa20,1,,Sulawesi Tengah
+-2.20973,115.50105,2.96,nominal,2026-12-25,0527,D,noaa20,1,Balangan,Kalimantan Selatan
+6.11075,116.17452,2.94,nominal,2026-12-25,1808,N,noaa20+noaa21,3,Kota Kinabalu,Sabah
+-1.62695,120.70168,2.91,nominal,2026-12-26,0510,D,noaa20,2,,Sulawesi Tengah
+-8.78959,120.04791,2.9,nominal,2026-12-25,0609,D,noaa21,1,Manggarai Barat,Nusa Tenggara Timur
+-1.39073,122.33256,2.87,nominal,2026-12-26,0510,D,noaa20,1,,Sulawesi Tengah
+-1.71223,120.77903,2.86,nominal,2026-12-26,0510,D,noaa20,1,,Sulawesi Tengah
+1.2077,117.06716,2.85,nominal,2026-12-26,0510,D,noaa20,1,Kutai Timur,Kalimantan Timur
+3.52258,113.31338,2.81,nominal,2026-12-26,0554,D,noaa21,1,Bintulu,Sarawak
+-8.3862,140.28073,2.78,nominal,2026-12-25,1630,N,noaa20,3,Semangga,Papua Selatan
+-1.63157,121.14509,2.77,nominal,2026-12-26,0510,D,noaa20,1,Morowali Utara,Sulawesi Tengah
+-4.35733,122.11497,2.77,nominal,2026-12-26,0552,D,noaa21,1,Konawe Selatan,Sulawesi Tenggara
+5.42912,114.71087,2.75,nominal,2026-12-26,0554,D,noaa20+noaa21,2,,(Laut / tanpa alamat)
+-1.0259,121.7427,2.68,low,2026-12-25,0527,D,noaa20,1,Tojo Una-Una,Sulawesi Tengah
+-3.13993,127.94231,2.67,nominal,2026-12-25,0527,D,noaa20,1,Seram Bagian Barat,Maluku
+-8.09427,140.79045,2.66,nominal,2026-12-25,1630,N,noaa20,1,Semangga,Papua Selatan
+3.28801,113.08176,2.55,nominal,2026-12-25,1808,N,noaa20,4,Bintulu,Sarawak
+2.20059,111.90131,2.54,nominal,2026-12-25,0529,D,noaa20,1,Sibu,Sarawak
+-1.30743,121.85022,2.52,nominal,2026-12-26,0552,D,noaa21,1,Tojo Una-Una,Sulawesi Tengah
+6.34468,115.65727,2.5,nominal,2026-12-25,1711,N,noaa20+noaa21,2,,Sabah
+4.07226,117.89137,2.49,nominal,2026-12-26,0554,D,noaa21,1,Nunukan,Kalimantan Utara
+5.61504,114.89169,2.46,nominal,2026-12-26,0512,D,noaa20,1,,(Laut / tanpa alamat)
+5.4278,114.70969,2.38,nominal,2026-12-25,1711,N,noaa21,1,,(Laut / tanpa alamat)
+-0.73375,117.04167,2.33,nominal,2026-12-25,1711,N,noaa21,1,Kutai Kartanegara,Kalimantan Timur
+4.05396,114.01779,2.33,nominal,2026-12-26,0554,D,noaa21,2,Beluru,Sarawak
+-1.43731,120.99905,2.32,nominal,2026-12-26,0510,D,noaa20,1,Tojo Una-Una,Sulawesi Tengah
+6.34541,115.65888,2.29,nominal,2026-12-25,0614,D,noaa21,1,,Sabah
+0.54421,121.69209,2.28,nominal,2026-12-25,0527,D,noaa20,1,Pohuwato,Gorontalo
+-4.18861,121.87676,2.25,nominal,2026-12-25,0527,D,noaa20,1,Kolaka Timur,Sulawesi Tenggara
+-2.33839,121.61454,2.22,low,2026-12-25,0527,D,noaa20,1,Morowali,Sulawesi Tengah
+2.78746,125.3742,2.19,nominal,2026-12-25,1628,N,noaa20,1,,Sulawesi Utara
+3.54221,113.35165,2.16,nominal,2026-12-25,1713,N,noaa21,1,Bintulu,Sarawak
+-2.94686,119.2259,2.14,nominal,2026-12-26,0552,D,noaa21,1,Mamasa,Sulawesi Barat
+-4.6025,121.56465,2.11,nominal,2026-12-25,0527,D,noaa20,1,Bombana,Sulawesi Tenggara
+0.61078,117.10184,1.96,nominal,2026-12-25,1711,N,noaa20+noaa21,2,Kutai Timur,Kalimantan Timur
+2.78182,125.37185,1.92,nominal,2026-12-25,1628,N,noaa20,1,,Sulawesi Utara
+-1.50399,121.90253,1.91,nominal,2026-12-25,0527,D,noaa20,1,Morowali Utara,Sulawesi Tengah
+1.50211,127.63178,1.91,nominal,2026-12-25,1628,N,noaa20,1,Halmahera Barat,Maluku Utara
+3.27562,113.07232,1.91,nominal,2026-12-25,1808,N,noaa20,1,Bintulu,Sarawak
+-1.11147,116.74809,1.88,nominal,2026-12-25,1810,N,noaa20,1,Balikpapan,Kalimantan Timur
+-1.45413,120.80556,1.87,nominal,2026-12-26,0510,D,noaa20,1,,Sulawesi Tengah
+-8.39922,140.27887,1.82,nominal,2026-12-25,1630,N,noaa20,1,Semangga,Papua Selatan
+4.0352,117.35145,1.82,nominal,2026-12-25,1711,N,noaa20+noaa21,2,Nunukan,Kalimantan Utara
+-1.76195,121.28296,1.81,nominal,2026-12-26,0510,D,noaa20,1,Morowali Utara,Sulawesi Tengah
+-6.34264,107.56123,1.8,nominal,2026-12-25,1810,N,noaa20,1,Karawang,Jawa Barat
+0.03252,127.86632,1.78,nominal,2026-12-26,0510,D,noaa20,1,Halmahera Selatan,Maluku Utara
+-0.75533,128.27234,1.77,nominal,2026-12-25,1711,N,noaa21,1,Halmahera Selatan,Maluku Utara
+-0.95578,116.73703,1.76,nominal,2026-12-25,1711,N,noaa20+noaa21,2,Penajam Paser Utara,Kalimantan Timur
+-2.29663,121.62234,1.75,nominal,2026-12-25,0527,D,noaa20,1,Morowali,Sulawesi Tengah
+-2.57105,121.38578,1.75,nominal,2026-12-25,1711,N,noaa21,1,Luwu Timur,Sulawesi Selatan
+-1.38245,114.28432,1.73,nominal,2026-12-25,1810,N,noaa20,1,Kapuas,Kalimantan Tengah
+-2.20334,119.21835,1.7,nominal,2026-12-25,0527,D,noaa20,1,Mamuju Tengah,Sulawesi Barat
+6.34492,115.65853,1.68,nominal,2026-12-26,0512,D,noaa20,1,,Sabah
+5.42876,114.71071,1.67,nominal,2026-12-25,0529,D,noaa20,2,,(Laut / tanpa alamat)
+-3.90279,122.41936,1.65,nominal,2026-12-25,1713,N,noaa21,1,Konawe,Sulawesi Tenggara
+0.4406,116.75915,1.54,nominal,2026-12-25,1810,N,noaa20+noaa21,3,Kutai Timur,Kalimantan Timur
+0.73344,120.56647,1.45,nominal,2026-12-25,0527,D,noaa20,1,Tolitoli,Sulawesi Tengah
+-3.87091,122.41022,1.42,nominal,2026-12-25,1713,N,noaa21,1,Konawe,Sulawesi Tenggara
+-0.79477,122.22986,1.39,nominal,2026-12-25,1711,N,noaa21,1,,Sulawesi Tengah
+-1.37848,122.48097,1.38,nominal,2026-12-25,1810,N,noaa20+noaa21,4,,Sulawesi Tengah
+-3.86983,122.40334,1.25,nominal,2026-12-25,1713,N,noaa21,2,Konawe,Sulawesi Tenggara
+-1.88368,115.84705,1.21,nominal,2026-12-25,1810,N,noaa20,1,Paser,Kalimantan Timur
+-0.603,116.2474,1.15,nominal,2026-12-25,1711,N,noaa21,1,Kutai Barat,Kalimantan Timur
+-0.87992,122.9465,0.79,nominal,2026-12-25,1711,N,noaa21,1,,Sulawesi Tengah
+-3.90172,122.41248,0.79,nominal,2026-12-25,1713,N,noaa21,1,Konawe,Sulawesi Tenggara
+-7.23933,111.7319,0.75,nominal,2026-12-25,1810,N,noaa20,1,Bojonegoro,Jawa Timur
+-6.54731,108.09224,0.72,nominal,2026-12-25,1810,N,noaa20,2,Indramayu,Jawa Barat
+-0.68983,117.25596,0.54,nominal,2026-12-25,1711,N,noaa21,2,Kutai Kartanegara,Kalimantan Timur
