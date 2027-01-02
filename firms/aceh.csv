@@ -1,0 +1,4 @@
+latitude,longitude,frp,confidence,acq_date,acq_time,daynight,satelit,jumlah_deteksi,kabupaten,provinsi
+3.15509,97.87931,10.73,10,2027-01-02,0906,D,terra_aqua,1,Aceh Tenggara,Aceh
+4.05651,97.09956,6.19,nominal,2027-01-01,0722,D,noaa21,1,Gayo Lues,Aceh
+3.13814,97.9098,2.81,nominal,2027-01-02,0705,D,noaa21,1,Aceh Tenggara,Aceh
